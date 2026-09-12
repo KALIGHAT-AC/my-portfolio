@@ -2,68 +2,67 @@ import React from 'react';
 import { Card, CardContent } from './ui/card';
 import { Badge } from './ui/badge';
 
+const skillCategories = [
+  {
+    category: 'Frontend',
+    skills: [
+      { name: 'React.js', level: 97 },
+      { name: 'JavaScript', level: 88 },
+      { name: 'TypeScript', level: 3 },
+      { name: 'HTML/CSS', level: 99 },
+      { name: 'Tailwind CSS', level: 79 },
+      { name: 'Next.js', level: 25 },
+    ],
+    color: 'from-blue-500 to-cyan-500',
+  },
+  {
+    category: 'Programming Languages',
+    skills: [
+      { name: 'C#', level: 32 },
+      { name: 'Python', level: 96 },
+      { name: 'C', level: 100 },
+      { name: 'C++', level: 63 },
+      { name: 'Java', level: 99.5 },
+      { name: 'Dart', level: 28.2 },
+    ],
+    color: 'from-orange-500 to-yellow-500',
+  },
+  {
+    category: 'Backend',
+    skills: [
+      { name: 'Node.js', level: 75 },
+      { name: 'Python', level: 28 },
+      { name: 'Express.js', level: 89 },
+      { name: 'FastAPI', level: 47 },
+      { name: 'REST APIs', level: 44 },
+      { name: 'GraphQL', level: 19 },
+    ],
+    color: 'from-purple-500 to-pink-500',
+  },
+  {
+    category: 'Database & Tools',
+    skills: [
+      { name: 'MongoDB', level: 35 },
+      { name: 'PostgreSQL', level: 20 },
+      { name: 'Git', level: 81 },
+      { name: 'Docker', level: 5 },
+      { name: 'AWS', level: 2 },
+      { name: 'Firebase', level: 11 },
+    ],
+    color: 'from-green-500 to-emerald-500',
+  },
+];
+
+const tools = [
+  'VS Code', 'Figma', 'PyCharm', 'GitHub', 'Flutter', 'Epic Games Store',
+  'Codeblocks', 'Steam', 'Eclipse IDE', 'Unity Hub',
+];
+
 const Skills = () => {
-  const skillCategories = [
-    {
-      category: 'Frontend',
-      skills: [
-        { name: 'React.js', level: 66 },
-        { name: 'JavaScript', level: 74 },
-        { name: 'TypeScript', level: 3 },
-        { name: 'HTML/CSS', level: 99 },
-        { name: 'Tailwind CSS', level: 59 },
-        { name: 'Next.js', level: 5 }
-      ],
-      color: 'from-blue-500 to-cyan-500'
-    },
-            {
-      category: 'Programming Languages',
-      skills: [
-        { name: 'C#', level: 32 },
-        { name: 'Python', level: 88 },
-        { name: 'C', level: 90 },
-        { name: 'C++', level: 63 },
-        { name: 'Java', level: 99.5 },
-        { name: 'Dart', level: 28.2 }
-      ],
-      color: 'from-orange-500 to-yellow-500'
-    },
-    {
-      category: 'Backend',
-      skills: [
-        { name: 'Node.js', level: 5 },
-        { name: 'Python', level: 88 },
-        { name: 'Express.js', level: 8 },
-        { name: 'FastAPI', level: 7 },
-        { name: 'REST APIs', level: 44 },
-        { name: 'GraphQL', level: 19 }
-      ],
-      color: 'from-purple-500 to-pink-500'
-    },
-    {
-      category: 'Database & Tools',
-      skills: [
-        { name: 'MongoDB', level: 15 },
-        { name: 'PostgreSQL', level: 20 },
-        { name: 'Git', level: 9 },
-        { name: 'Docker', level: 5 },
-        { name: 'AWS', level: 2 },
-        { name: 'Firebase', level: 11 }
-      ],
-      color: 'from-green-500 to-emerald-500'
-    }
-  ];
-
-  const tools = [
-    'VS Code', 'Figma', 'PyCharm', 'GitHub', 'Flutter', 'Epic Games Store', 
-    'Codeblocks', 'Steam', 'Eclipse IDE', 'Unity Hub'
-  ];
-
   return (
     <section id="skills" className="py-20 bg-gray-50 dark:bg-gray-900">
       <div className="container mx-auto px-6">
         <div className="max-w-6xl mx-auto">
-          {/* Section Header */}
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6">
               Skills & Expertise
@@ -74,7 +73,6 @@ const Skills = () => {
             </p>
           </div>
 
-          {/* Skills Categories */}
           <div className="grid md:grid-cols-3 gap-8 mb-16">
             {skillCategories.map((category, categoryIndex) => (
               <Card key={categoryIndex} className="border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
@@ -107,7 +105,6 @@ const Skills = () => {
             ))}
           </div>
 
-          {/* Tools & Technologies */}
           <div className="text-center">
             <h3 className="text-2xl font-semibold text-gray-900 dark:text-white mb-8">
               Tools & Technologies

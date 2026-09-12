@@ -6,7 +6,6 @@ import { ExternalLink, Github, Calendar } from 'lucide-react';
 const ProjectCard = ({ project }) => {
   return (
     <Card className="group border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 overflow-hidden">
-      {/* Project Image */}
       <div className="relative overflow-hidden">
         <img
           src={project.image}
@@ -41,7 +40,6 @@ const ProjectCard = ({ project }) => {
       </div>
 
       <CardContent className="p-6">
-        {/* Project Header */}
         <div className="flex items-center justify-between mb-3">
           <a
             href={project.liveUrl}
@@ -57,12 +55,10 @@ const ProjectCard = ({ project }) => {
           </div>
         </div>
 
-        {/* Project Description */}
         <p className="text-gray-600 dark:text-gray-300 mb-4 line-clamp-3">
           {project.description}
         </p>
 
-        {/* Technologies */}
         <div className="flex flex-wrap gap-2 mb-4">
           {project.technologies.map((tech, index) => (
             <Badge
@@ -75,7 +71,6 @@ const ProjectCard = ({ project }) => {
           ))}
         </div>
 
-        {/* Project Links */}
         <div className="flex space-x-3">
           <a
             href={project.liveUrl}

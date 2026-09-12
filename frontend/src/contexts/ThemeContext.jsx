@@ -15,16 +15,8 @@ export const ThemeProvider = ({ children }) => {
 
   useEffect(() => {
     const savedTheme = localStorage.getItem('theme');
-    if (savedTheme) {
-      setIsDark(savedTheme === 'dark');
-    }
+    if (savedTheme) setIsDark(savedTheme === 'dark');
   }, []);
-
-  const toggleTheme = () => {
-    const newTheme = !isDark;
-    setIsDark(newTheme);
-    localStorage.setItem('theme', newTheme ? 'dark' : 'light');
-  };
 
   useEffect(() => {
     if (isDark) {
@@ -34,11 +26,15 @@ export const ThemeProvider = ({ children }) => {
     }
   }, [isDark]);
 
+  const toggleTheme = () => {
+    const next = !isDark;
+    setIsDark(next);
+    localStorage.setItem('theme', next ? 'dark' : 'light');
+  };
+
   return (
     <ThemeContext.Provider value={{ isDark, toggleTheme }}>
-      <div className={isDark ? 'dark' : 'light'}>
-        {children}
-      </div>
+      <div className={isDark ? 'dark' : 'light'}>{children}</div>
     </ThemeContext.Provider>
   );
 };

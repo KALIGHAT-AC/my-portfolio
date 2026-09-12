@@ -6,22 +6,59 @@ import { Textarea } from './ui/textarea';
 import { useToast } from '../hooks/use-toast';
 import { Mail, Phone, MapPin, Send, Github, Linkedin, MessageCircle } from 'lucide-react';
 
+const emptyForm = { name: '', email: '', subject: '', message: '' };
+const fieldClass = 'bg-white border-gray-300 placeholder-violet-600 dark:border-gray-600 dark:bg-gray-800';
+
+const contactInfo = [
+  {
+    icon: Mail,
+    label: 'Email',
+    value: 'soumyajitghosh808@gmail.com',
+    href: 'mailto:soumyajitghosh808@gmail.com',
+  },
+  {
+    icon: Phone,
+    label: 'Phone',
+    value: '+91 0123456789',
+    href: 'tel:+910123456789',
+  },
+  {
+    icon: MapPin,
+    label: 'Location',
+    value: 'Kolkata, India',
+    href: 'https://www.google.co.in/maps/place/Kolkata,+West+Bengal/@22.5465208,88.2136679,12.25z/data=!4m12!1m5!3m4!2zMjLCsDMzJzMyLjkiTiA4OMKwMjknNDIuOCJF!8m2!3d22.559132!4d88.495229!3m5!1s0x39f882db4908f667:0x43e330e68f6c2cbc!8m2!3d22.5743545!4d88.3628734!16zL20vMGN2dzk?entry=ttu&g_ep=EgoyMDI1MDkyNC4wIKXMDSoASAFQAw%3D%3D',
+  },
+];
+
+const socialLinks = [
+  {
+    icon: Github,
+    label: 'GitHub',
+    href: 'https://github.com/KALIGHAT-AC',
+    color: 'hover:text-gray-700 dark:hover:text-gray-300',
+  },
+  {
+    icon: Linkedin,
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/soumyajit-ghosh-321307318?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app',
+    color: 'hover:text-blue-600',
+  },
+  {
+    icon: MessageCircle,
+    label: 'WhatsApp',
+    href: 'https://whatsapp.com',
+    color: 'hover:text-green-500',
+  },
+];
+
 const Contact = () => {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
-  });
+  const [formData, setFormData] = useState(emptyForm);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = async (e) => {
@@ -29,106 +66,60 @@ const Contact = () => {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("https://formspree.io/f/mnngjgkv", {
-        method: "POST",
+      const response = await fetch('https://formspree.io/f/mnngjgkv', {
+        method: 'POST',
         headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
         },
-        body: JSON.stringify(formData)
+        body: JSON.stringify(formData),
       });
 
       if (response.ok) {
         toast({
-          title: "Message Sent Successfully!",
+          title: 'Message Sent Successfully!',
           description: "Thank you for reaching out. I'll get back to you soon!",
         });
-        setFormData({ name: "", email: "", subject: "", message: "" });
+        setFormData(emptyForm);
       } else {
-        throw new Error("Failed to send message");
+        throw new Error('Failed to send message');
       }
     } catch {
       toast({
-        title: "Error",
-        description:
-          "Failed to send message. Please try again or contact me directly via email.",
-        variant: "destructive",
+        title: 'Error',
+        description: 'Failed to send message. Please try again or contact me directly via email.',
+        variant: 'destructive',
       });
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const contactInfo = [
-    {
-      icon: Mail,
-      label: 'Email',
-      value: 'soumyajitghosh808@gmail.com',
-      href: 'mailto:soumyajitghosh808@gmail.com'
-    },
-    {
-      icon: Phone,
-      label: 'Phone',
-      value: '+91 0123456789',
-      href: 'tel:+910123456789'
-    },
-    {
-      icon: MapPin,
-      label: 'Location',
-      value: 'Kolkata, India',
-      href: 'https://www.google.co.in/maps/place/Kolkata,+West+Bengal/@22.5465208,88.2136679,12.25z/data=!4m12!1m5!3m4!2zMjLCsDMzJzMyLjkiTiA4OMKwMjknNDIuOCJF!8m2!3d22.559132!4d88.495229!3m5!1s0x39f882db4908f667:0x43e330e68f6c2cbc!8m2!3d22.5743545!4d88.3628734!16zL20vMGN2dzk?entry=ttu&g_ep=EgoyMDI1MDkyNC4wIKXMDSoASAFQAw%3D%3D'
-    }
-  ];
-
-  const socialLinks = [
-    {
-      icon: Github,
-      label: 'GitHub',
-      href: 'https://github.com/KALIGHAT-AC',
-      color: 'hover:text-gray-700 dark:hover:text-gray-300'
-    },
-    {
-      icon: Linkedin,
-      label: 'LinkedIn',
-      href: 'https://www.linkedin.com/in/soumyajit-ghosh-321307318?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app',
-      color: 'hover:text-blue-600'
-    },
-    {
-      icon: MessageCircle,
-      label: 'WhatsApp',
-      href: 'https://whatsapp.com',
-      color: 'hover:text-green-500'
-    }
-  ];
-
   return (
     <section id="contact" className="py-20 bg-white dark:bg-gray-800">
       <div className="container px-6 mx-auto">
         <div className="max-w-6xl mx-auto">
-          {/* Section Header */}
           <div className="mb-16 text-center">
             <h2 className="mb-6 text-4xl font-bold text-gray-900 md:text-5xl dark:text-white">
               Get In Touch
             </h2>
             <div className="w-24 h-1 mx-auto mb-8 bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-yellow-400 dark:to-yellow-600"></div>
             <p className="max-w-3xl mx-auto text-xl text-gray-600 dark:text-gray-300">
-              Have a project in mind or want to collaborate? I'd love to hear from you! 
+              Have a project in mind or want to collaborate? I'd love to hear from you!
               Let's create something amazing together.
             </p>
           </div>
 
           <div className="grid gap-12 lg:grid-cols-2">
-            {/* Contact Information */}
             <div>
               <h3 className="mb-6 text-2xl font-semibold text-gray-900 dark:text-white">
                 Let's Connect
               </h3>
               <p className="mb-8 text-gray-600 dark:text-gray-300">
-                I'm always open to discussing new opportunities, creative projects, 
+                I'm always open to discussing new opportunities, creative projects,
                 or just having a friendly conversation about technology and innovation.
               </p>
 
-              {/* Contact Info Cards */}
               <div className="mb-8 space-y-4">
                 {contactInfo.map((info, index) => (
                   <div key={index} className="flex items-center p-4 space-x-4 rounded-lg bg-gray-50 dark:bg-gray-900">
@@ -150,7 +141,6 @@ const Contact = () => {
                 ))}
               </div>
 
-              {/* Social Links */}
               <div>
                 <h4 className="mb-4 text-lg font-medium text-gray-900 dark:text-white">
                   Follow Me
@@ -172,7 +162,6 @@ const Contact = () => {
               </div>
             </div>
 
-            {/* Contact Form */}
             <Card className="border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
               <CardContent className="p-8">
                 <form onSubmit={handleSubmit} className="space-y-6">
@@ -189,7 +178,7 @@ const Contact = () => {
                         value={formData.name}
                         onChange={handleInputChange}
                         placeholder="Your Name"
-                        className="bg-white border-gray-300 placeholder-violet-600 dark:border-gray-600 dark:bg-gray-800"
+                        className={fieldClass}
                       />
                     </div>
                     <div>
@@ -204,7 +193,7 @@ const Contact = () => {
                         value={formData.email}
                         onChange={handleInputChange}
                         placeholder="your.email@example.com"
-                        className="bg-white border-gray-300 placeholder-violet-600 dark:border-gray-600 dark:bg-gray-800"
+                        className={fieldClass}
                       />
                     </div>
                   </div>
@@ -221,7 +210,7 @@ const Contact = () => {
                       value={formData.subject}
                       onChange={handleInputChange}
                       placeholder="What's this about?"
-                      className="bg-white border-gray-300 placeholder-violet-600 dark:border-gray-600 dark:bg-gray-800"
+                      className={fieldClass}
                     />
                   </div>
 
@@ -237,7 +226,7 @@ const Contact = () => {
                       onChange={handleInputChange}
                       placeholder="Tell me about your project or just say hello!"
                       rows={5}
-                      className="bg-white border-gray-300 placeholder-violet-600 dark:border-gray-600 dark:bg-gray-800"
+                      className={fieldClass}
                     />
                   </div>
 
