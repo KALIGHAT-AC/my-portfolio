@@ -8,14 +8,14 @@ import weatherImg from '../assets/weather.png';
 const featuredProjects = [
   {
     id: 1,
-    title: 'Personal Portfolio',
-    description: 'A full-stack minimalistic surface designed personal responsive portfolio. Built with React.js, Tailwind CSS, and Node.js.',
+    title: 'Smart-Ed Platform',
+    description: 'A full-stack educational & interactive online quiz web platform made for users to play, learn and compete with each other. Secured with JWT authentication',
     image: ecommerceImg,
-    technologies: ['React', 'Node.js', 'Javascript', 'Python', 'Tailwind CSS'],
-    liveUrl: 'https://soumyajit-ghosh.vercel.app/',
-    githubUrl: 'https://github.com/KALIGHAT-AC/my-portfolio',
+    technologies: ['React', 'MongoDB', 'Javascript', 'Python', 'Tailwind CSS', 'FastAPI'],
+    liveUrl: 'https://cramspace.pages.dev/',
+    githubUrl: 'https://github.com/KALIGHAT-AC/Cramspace',
     category: 'Full Stack',
-    date: 'Sep 2025',
+    date: 'Dec 2026',
   },
   {
     id: 2,
@@ -30,14 +30,14 @@ const featuredProjects = [
   },
   {
     id: 3,
-    title: 'Weather Dashboard',
-    description: 'A responsive weather application with geolocation support, 7-day forecast, and beautiful data visualizations using Chart.js.',
+    title: 'Password Strength Checker',
+    description: 'A responsive application that checks the strength of passwords based on various criteria and also simulates various cyber attacks to demonstrate the importance of strong passwords.',
     image: weatherImg,
-    technologies: ['React', 'OpenWeather API', 'Chart.js', 'CSS3', 'Datasets'],
-    liveUrl: 'https://weathersphere.pages.dev/',
-    githubUrl: 'https://github.com/KALIGHAT-AC/WeatherSphere',
-    category: 'Frontend+DataBase',
-    date: 'Feb 2026',
+    technologies: ['React', 'FastAPI', 'Lucide React', 'CSS3', 'Datasets'],
+    liveUrl: 'https://ciphercheck.pages.dev/',
+    githubUrl: 'https://github.com/KALIGHAT-AC/CipherCheck',
+    category: 'Frontend+Backend',
+    date: 'Dec 2026',
   },
 ];
 
